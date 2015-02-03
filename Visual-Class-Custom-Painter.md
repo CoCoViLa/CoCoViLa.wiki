@@ -4,3 +4,6 @@ Create a .java file with the visual class name extended with Painter. The class 
 
 When a classpainter exists the default graphics from the package xml is ignored, except in case of relclasses where during the object drawing (both ends are not connected) the default is used.
 
+You can always draw the default graphicks from a custom painter by executing 
+vclass.drawClassGraphics(graphics, scale);
+
