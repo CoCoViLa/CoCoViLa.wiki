@@ -16,12 +16,12 @@ Get the source
 Build
 ---
 
-> ant -f src/build.xml generate-spec-parser
+> mvn clean install
 
 Run
 ---
 
-> ant -f src/build.xml run-se
+> mvn exec:exec -Prun-se
 
 Write extension scripts
 ---
