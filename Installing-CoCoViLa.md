@@ -1,0 +1,67 @@
+# CoCoViLa installation guide
+CoCoViLa contains two executables Scheme Editor an Class Editor. They are distributed together. 
+
+The ready made packages are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages.
+
+## Installing CoCoViLa
+The easiest way to get CoCoViLa is to download the latest release and unzip archive to any directory. As a result you will get folder `cocovila-release.number.zip`. Folder contains two runnables:
+ - `cocovila-release.number.jar` - for Scheme Editor
+ - `cocovila-ce-release.number.jar` - for Class Editor
+
+### Where I can get CoCoViLa
+There three ways to get CoCoViLa:
+ 1. Web start - can be found on http://cocovila.github.io/
+ 2. Downloading release https://github.com/CoCoViLa/CoCoViLa/releases
+ 3. Cloning the repository https://github.com/CoCoViLa/CoCoViLa.git
+
+#### Web start
+To run CoCoViLa using Java Web Start:
+ - Open Java settings and in Security tab add http://www.cs.ioc.ee to Exception Site List.
+ - Execute from the command line:
+    `javaws http://www.cs.ioc.ee/cocovila/webstart/CoCoViLa.jnlp`
+    (If it fails to start, clean the JWS cache: `javaws -viewer`)
+
+
+#### Downloading release
+ - Download .zip file.
+ - Unzip it. You will get folder cocovila-release.number
+ - Folder contains two runnables:
+  - `cocovila-release.number.jar` - for Scheme Editor
+  - `cocovila-ce-release.number.jar` - for Class Editor
+
+#### Cloning the repository
+Clone the repository https://github.com/CoCoViLa/CoCoViLa.git
+##### Building:
+(requires Apache Maven http://maven.apache.org/)
+
+`cd <path to CoCoViLa>/`
+
+`mvn clean install`
+
+##### Running CoCoViLa Scheme Editor:
+
+`mvn exec:exec -Prun-se`
+
+##### Running CoCoViLa Class Editor:
+
+`mvn exec:exec -Prun-ce`
+
+#####Continuous Integration
+[![Build Status](https://travis-ci.org/CoCoViLa/CoCoViLa.svg?branch=master)](https://travis-ci.org/CoCoViLa/CoCoViLa)
+
+### The file structure of distribution
+Folder contains two runnables:
+  - `cocovila-release.number.jar` - for Scheme Editor
+  - `cocovila-ce-release.number.jar` - for Class Editor
+
+and `lib` folder for required libraries
+
+***
+
+## Installing packages
+The ready made packages are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages http://cocovila.github.io/packages.html#educational 
+
+### The file structure for a package
+The folder contains main file with class descriptions: `package.name.xml`. For each class in the package there must be java file: `Classname.java`. There also set of image files for class icons of other graphics.
+
+For example geometry package `geometry.xml` contains three classes: `Circle.java`, `Rect.java` and `Result.java`.  ring.gif, ruut.gif and result.gif are corresponding icon files.
