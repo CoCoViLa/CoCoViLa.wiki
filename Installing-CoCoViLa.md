@@ -10,9 +10,9 @@ The easiest way to get CoCoViLa is to download the latest release and unzip arch
 
 ### Where I can get CoCoViLa
 There three ways to get CoCoViLa:
- 1. Web start - can be found on http://cocovila.github.io/
- 2. Downloading release https://github.com/CoCoViLa/CoCoViLa/releases
- 3. Cloning the repository https://github.com/CoCoViLa/CoCoViLa.git
+ 1.[Webstart](Installing-CoCoViLa#web-start) 
+ 2.[Dowloading release](Installing-CoCoViLa#downloading-release)
+ 3. [Cloning the repository](Installing-CoCoViLa#cloning-the-repository)
 
 #### Web start
 To run CoCoViLa using Java Web Start:
@@ -23,7 +23,8 @@ To run CoCoViLa using Java Web Start:
 
 
 #### Downloading release
- - Download .zip file.
+Downloadrelease https://github.com/CoCoViLa/CoCoViLa/releases
+ - Get .zip file
  - Unzip it. You will get folder cocovila-release.number
  - Folder contains two runnables:
   - `cocovila-release.number.jar` - for Scheme Editor
