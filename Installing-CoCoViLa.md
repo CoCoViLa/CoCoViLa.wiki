@@ -1,7 +1,7 @@
 # CoCoViLa installation guide
-CoCoViLa contains two executables Scheme Editor an Class Editor. They are distributed together. 
+[How to install CoCoViLa](Installing-CoCoViLa#installing-cocovila): CoCoViLa contains two executables Scheme Editor an Class Editor. They are distributed together. 
 
-The ready made packages are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages.
+[How to install packages](Installing-CoCoViLa#installing-packages): The ready made packages are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages.
 
 ## Installing CoCoViLa
 The easiest way to get CoCoViLa is to download the latest release and unzip archive to any directory. As a result you will get folder `cocovila-release.number.zip`. Folder contains two runnables:
@@ -10,8 +10,8 @@ The easiest way to get CoCoViLa is to download the latest release and unzip arch
 
 ### Where I can get CoCoViLa
 There three ways to get CoCoViLa:
- 1.[Webstart](Installing-CoCoViLa#web-start) 
- 2.[Dowloading release](Installing-CoCoViLa#downloading-release)
+ 1. [Webstart](Installing-CoCoViLa#web-start) 
+ 2. [Dowloading release](Installing-CoCoViLa#downloading-release)
  3. [Cloning the repository](Installing-CoCoViLa#cloning-the-repository)
 
 #### Web start
