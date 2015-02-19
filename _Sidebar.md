@@ -1,1 +1,2 @@
-[Installing CoCoViLa](Installing-CoCoViLa)
+* [Home](wiki)
+* [Installing CoCoViLa](Installing-CoCoViLa)
