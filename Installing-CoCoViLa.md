@@ -23,7 +23,7 @@ To run CoCoViLa using Java Web Start:
 
 
 #### Downloading release
-Downloadrelease https://github.com/CoCoViLa/CoCoViLa/releases
+Download release https://github.com/CoCoViLa/CoCoViLa/releases
  - Get .zip file
  - Unzip it. You will get folder cocovila-release.number
  - Folder contains two runnables:
@@ -47,7 +47,7 @@ Clone the repository https://github.com/CoCoViLa/CoCoViLa.git
 
 `mvn exec:exec -Prun-ce`
 
-#####Continuous Integration
+##### Continuous Integration
 [![Build Status](https://travis-ci.org/CoCoViLa/CoCoViLa.svg?branch=master)](https://travis-ci.org/CoCoViLa/CoCoViLa)
 
 ### The file structure of distribution
