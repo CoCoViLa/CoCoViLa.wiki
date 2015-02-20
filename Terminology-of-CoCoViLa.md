@@ -1,14 +1,15 @@
 # General terms		   
 ## Object	
-An object denotes an entity (individual, element) of the domain of interest	   
+An object denotes an entity (individual, element) of the domain of interest	
+   
 ## Class (Concept)	
 A class (concept) denotes a set of objects with common characteristics.	 
   
 ##  Composition of classes
-Classes can be composed of other classes, thereby establishing a compositional relationship between the enclosing class and its embedded classes. Compositional relationship between classes is also commonly known as a „has_a“ relationship or “part_of” relationship.
+[Classes](#class-concept) can be composed of other classes, thereby establishing a compositional relationship between the enclosing [class](#class-concept) and its embedded [classes](#class-concept). Compositional relationship between [classes](#class-concept) is also commonly known as a „has_a“ relationship or “part_of” relationship.
 	   
 ##  Inheritance of classes	
-Classes can be derived from one or more existing classes, thereby establishing a hierarchical relationship between the derived-from classes (base classes, parent classes or superclasses) and the derived class (child class or subclass). The relationship of the derived class to the derived-from classes is commonly known as an „is-a“ relationship.
+[Classes](#class-concept) can be derived from one or more existing [classes](#class-concept), thereby establishing a hierarchical relationship between the derived-from classes (base classes, parent classes or superclasses) and the derived class (child class or subclass). The relationship of the derived class to the derived-from classes is commonly known as an „is-a“ relationship.
 	   
 ## Conceptualization	
 A conceptualization is an intentional semantic structure that encodes implicit knowledge constraining the structure of a piece of a domain. 
