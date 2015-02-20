@@ -1,0 +1,3 @@
+# Class Editor
+[Class Editor](Class-Editor) is used for creating visual languages for different problem domains. A CoCoViLa package consists of a package description in XML format (e.g., mypackage.xml), bitmaps for all visual classes of the package (to be shown on the tool bar in the Scheme Editor), and Java classes associated with the visual classes.
+![Class Editor](http://cocovila.github.io/img/scr_ce_.png)
