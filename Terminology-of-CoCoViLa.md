@@ -1,4 +1,5 @@
-# General terms		   
+# General terms		
+![ontology](http://cocovila.github.io/img/wikipics/ontology.jpg)   
 ## Object	
 An object denotes an entity (individual, element) of the domain of interest	
    
