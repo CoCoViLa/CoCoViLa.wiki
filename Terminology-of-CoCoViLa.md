@@ -83,4 +83,59 @@ A relation class is a visual class that connects exactly 2 ports (i.e. creates 2
  
 ## Field	
 A field is a part of a visual class that can be used for displaying and modifying a value of a variable of an instance of the visual class in a scheme.
-A field has attributes like FieldName, FieldType. 	 
+A field has attributes like FieldName, FieldType. 	
+
+ 
+# Terms related to the  metainterface (a specification of conceptualization)		   
+## Variable	
+A variable is a symbolic name associated with a value and whose associated value may be changed. Variables can have the following types: Java types, metaclasses, void, any. They participate in relations.	   
+## Constant	
+A constant is a value that, unlike a variable, cannot be re-associated with a different value. Constants can participate in relations. 
+	   
+## Relation	
+A relation is a specification showing how to derive values of some variables from the values of other variables. 	   
+## Structural relation	
+A structural relation is a relation between variables (or tuple of variables) specified by an alias variable in a metainterface. 	   
+## Alias (variable)	
+Alias (represented by alias variable) is used to create a structure with several variables (i.e. structural type). An alias variable can only be used on the specification level and during code generation aliases are rewritten into corresponding Java syntax as arrays. Alias variables can represent lightweight structures containing only variables of the same type, but also may have complex structure containing other aliases. Another feature of aliases is the possibility to postpone the definition of the structure of an alias by using wildcards.
+	   
+## Wildcard	
+Wildcards are used in a metainterface for defining structural relations before knowing how many and which elements will be used.
+	   
+## Equation	
+An equation is a relation that defines one or more functional dependencies that solve functions for variables bound by the equation.	 
+  
+## Binding	
+A binding is an equality relation (equation) between two variables.
+	   
+## Axiom	
+An axiom is a relation that specifies functional dependencies between variables. 	   
+Realization of an axiom	A realization of an axiom is a realization of a functional dependency defined by an axiom by a Java method. 
+	   
+## Task	
+A task is an axiom that does not have given realization. It specifies a computational problem that needs to be solved. Values of inputs are assumed to be given. If output variables of a task are computable from (possibly empty) list of inputs, a task is solved. 
+	   
+## Axiom with realization	
+An axiom with realization is an axiom that has given realization.	 
+  
+## Simple axiom	A simple axiom is an axiom with realization that specifies functional dependency with a possible empty list of input variables and a list of output variables. 	  
+ 
+## Subtask	
+A subtask is a task that is an input of an axiom.	
+   
+## Subtask axiom	
+A subtask axiom is an axiom with realization that specifies a higher order functional dependency, where one or more subtasks are specified in the list of inputs of the axiom. The axiom can be used only if all the subtasks are solvable.
+
+A subtask axiom is used to construct loops, branching or recursion, whose control parts are given in the realization of a functional dependency.	 
+  
+## Solvable subtask	
+A solvable subtask is a subtask for what it is possible to automatically find an algorithm of computing its output variables from given input variables.
+   
+## Dependent subtask axiom	
+A subtask is called dependent, if the computations inside a subtask can depend on the context (specification) where a subtask is specified.	
+   
+## Independent subtask axiom	
+A subtask is called independent, if the computations inside a subtask do not depend on the context (specification) where a subtask is specified. 
+	   
+	 
+ 
