@@ -63,6 +63,6 @@ and `lib` folder for required libraries
 The ready made packages are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages http://cocovila.github.io/packages.html#educational 
 
 ### The file structure for a package
-The folder contains main file with class descriptions: `package.name.xml`. For each [class](Terminology-of-CoCoViLa#java-class) in the package there must be java file: `Classname.java`. There also set of image files for class [icon](Terminology-of-CoCoViLa#icon) of other [graphics](Terminology-of-CoCoViLa#image). Also there can be schemes with `syn` extensions.
+The folder contains main file with class descriptions: `package.name.xml`. For each [class](Terminology-of-CoCoViLa#java-class) in the [package](Terminology-of-CoCoViLa#package) there must be java file: `Classname.java`. There also set of image files for class [icon](Terminology-of-CoCoViLa#icon) of other [graphics](Terminology-of-CoCoViLa#image). Also there can be schemes with `syn` extensions.
 
 For example geometry package geometry.xml contains three classes: `Circle.java`, `Rect.java` and `Result.java`.  ring.gif, ruut.gif and result.gif are corresponding icon files.
