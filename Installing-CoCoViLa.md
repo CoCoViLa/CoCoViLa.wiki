@@ -1,12 +1,12 @@
 # CoCoViLa installation guide
-[How to install CoCoViLa](Installing-CoCoViLa#installing-cocovila): CoCoViLa contains two executables Scheme Editor an Class Editor. They are distributed together. 
+[How to install CoCoViLa](Installing-CoCoViLa#installing-cocovila): CoCoViLa contains two executables [Scheme editor](Scheme-Editor) and [Class Editor](Class-Editor). They are distributed together. 
 
-[How to install packages](Installing-CoCoViLa#installing-packages): The ready made packages are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages.
+[How to install [packages](Terminology-of-CoCoViLa#package)](Installing-CoCoViLa#installing-packages): The ready made [packages](Terminology-of-CoCoViLa#package) are distributed separately. They can be found on http://cocovila.github.io/packages.html For the beginning there is a set of demo-packages.
 
 ## Installing CoCoViLa
 The easiest way to get CoCoViLa is to download the latest release and unzip archive to any directory. As a result you will get folder `cocovila-release.number.zip`. Folder contains two runnables:
- - `cocovila-release.number.jar` - for Scheme Editor
- - `cocovila-ce-release.number.jar` - for Class Editor
+ - `cocovila-release.number.jar` - for [Scheme editor](Scheme-Editor)
+ - `cocovila-ce-release.number.jar` - for [Class Editor](Class-Editor)
 
 ### Where I can get CoCoViLa
 There three ways to get CoCoViLa:
@@ -27,8 +27,8 @@ Downloadrelease https://github.com/CoCoViLa/CoCoViLa/releases
  - Get .zip file
  - Unzip it. You will get folder cocovila-release.number
  - Folder contains two runnables:
-  - `cocovila-release.number.jar` - for Scheme Editor
-  - `cocovila-ce-release.number.jar` - for Class Editor
+  - `cocovila-release.number.jar` - for [Scheme editor](Scheme-Editor)
+  - `cocovila-ce-release.number.jar` - for  [Class Editor](Class-Editor)
 
 #### Cloning the repository
 Clone the repository https://github.com/CoCoViLa/CoCoViLa.git
@@ -39,11 +39,11 @@ Clone the repository https://github.com/CoCoViLa/CoCoViLa.git
 
 `mvn clean install`
 
-##### Running CoCoViLa Scheme Editor:
+##### Running CoCoViLa [Scheme editor](Scheme-Editor):
 
 `mvn exec:exec -Prun-se`
 
-##### Running CoCoViLa Class Editor:
+##### Running CoCoViLa  [Class Editor](Class-Editor):
 
 `mvn exec:exec -Prun-ce`
 
@@ -52,8 +52,8 @@ Clone the repository https://github.com/CoCoViLa/CoCoViLa.git
 
 ### The file structure of distribution
 Folder contains two runnables:
-  - `cocovila-release.number.jar` - for Scheme Editor
-  - `cocovila-ce-release.number.jar` - for Class Editor
+  - `cocovila-release.number.jar` - for [Scheme editor](Scheme-Editor)
+  - `cocovila-ce-release.number.jar` - for  [Class Editor](Class-Editor)
 
 and `lib` folder for required libraries
 
