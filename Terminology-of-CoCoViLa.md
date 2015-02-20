@@ -118,13 +118,14 @@ A task is an axiom that does not have given realization. It specifies a computat
 ## Axiom with realization	
 An axiom with realization is an axiom that has given realization.	 
   
-## Simple axiom	A simple axiom is an axiom with realization that specifies functional dependency with a possible empty list of input variables and a list of output variables. 	  
+## Simple axiom	
+A simple axiom is an axiom with realization that specifies functional dependency with a possible empty list of input variables and a list of output variables. 	  
  
 ## Subtask	
 A subtask is a task that is an input of an axiom.	
    
 ## Subtask axiom	
-A subtask axiom is an axiom with realization that specifies a higher order functional dependency, where one or more subtasks are specified in the list of inputs of the axiom. The axiom can be used only if all the subtasks are solvable.
+A [subtask](#subtask) axiom is an axiom with realization that specifies a higher order functional dependency, where one or more subtasks are specified in the list of inputs of the axiom. The axiom can be used only if all the subtasks are solvable.
 
 A subtask axiom is used to construct loops, branching or recursion, whose control parts are given in the realization of a functional dependency.	 
   
