@@ -1,3 +1,5 @@
 * [Home](Home)
 * [Installing CoCoViLa](Installing-CoCoViLa)
 * [Terminology of CoCoViLa](Terminology-of-CoCoViLa)
+* [Class editor](Class-Editor)
+* [Scheme editor](Scheme-Editor)
