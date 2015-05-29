@@ -41,3 +41,12 @@ Type can be:
 
 If a variable is declared as static, it acts as a global variable for the computational context, and if the value of such variable is changed in a dependent subtask (see ...), the value will remain outside of a subtask as well.
 If a variable x has been declared in the specification A and a specification B contains a metainterface variable a of the type A, then in the specification B it is possible to refer to x of a as a.x .
+
+# Constants
+
+    ConstantDecl ::= 'const' JavaType Identifier '=' Value
+
+In the declaration of a constant Value refers to a constant value in the Java programming language.
+Example.
+
+    const double PI = Math.PI;
