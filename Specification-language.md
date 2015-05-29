@@ -157,3 +157,32 @@ There are two kinds of subtasks – dependent and independent. A subtask is call
      IndependentSubtask ::= '[' SubtaskContext'|-'VariableList '->' VariableList ']'
 
 Independent subtask, on the other hand, does not depend on relations in the specification where it is declared. `SubtaskContext` specifies the context of an independent subtask (i.e. some different metainterface) on which it should be solved. Input and output variables in the declaration of a subtask are variables declared in `SubtaskContext` metainterface.
+
+
+**Example.** In this example the usage of independent subtasks is demonstrated.
+
+    /*@ specification Example2 {
+      int z;
+      [ Example1  |- x -> y ] -> z { test };
+    }@*/
+
+The axiom contains an independent subtask with the context Example1 from the previous example. This means that z can be computed if given a value of `x`, `y` can be computed using the specification Example1.
+
+**Example. ** This example shows how a subtask is used to express a loop. The axiom with a subtask can be read as “synthesize an algorithm for computing the value of `val` from `arg` and use it to compute the value of table from the variables from, step and to”. In the method `makeTable`, the variable from gives an initial value of the for-loop variable, step is the increment and to is the final value. The subtask instance st is iterated inside the loop, in each step calculating a new value of val which is added to the table string result.
+
+    public class Table {
+      /*@ specification Table {
+        double arg, val, from, step, to;
+        String table;
+        [arg -> val], from, step, to -> table{makeTable};
+     } @*/
+
+     public String makeTable( Subtask st, double from, double step, double to ) {
+        String result = "\n";
+           for ( double i = from; i <= to; i += step ) {
+               Object[] out = st.run( new Object[] { i } );
+               result += "i=" + i + ", out=" + out[0] + "\n";
+           }
+        return result;
+     }
+    }
