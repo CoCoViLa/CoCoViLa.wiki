@@ -3,3 +3,4 @@
 * [Terminology of CoCoViLa](Terminology-of-CoCoViLa)
 * [Class editor](Class-Editor)
 * [Scheme editor](Scheme-Editor)
+* [Specification language](Specification-language)
