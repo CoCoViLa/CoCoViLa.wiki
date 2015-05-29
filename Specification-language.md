@@ -168,7 +168,7 @@ Independent subtask, on the other hand, does not depend on relations in the spec
 
 The axiom contains an independent subtask with the context Example1 from the previous example. This means that z can be computed if given a value of `x`, `y` can be computed using the specification Example1.
 
-**Example. ** This example shows how a subtask is used to express a loop. The axiom with a subtask can be read as “synthesize an algorithm for computing the value of `val` from `arg` and use it to compute the value of table from the variables from, step and to”. In the method `makeTable`, the variable from gives an initial value of the for-loop variable, step is the increment and to is the final value. The subtask instance st is iterated inside the loop, in each step calculating a new value of val which is added to the table string result.
+**Example. **  This example shows how a subtask is used to express a loop. The axiom with a subtask can be read as “synthesize an algorithm for computing the value of `val` from `arg` and use it to compute the value of table from the variables from, step and to”. In the method `makeTable`, the variable from gives an initial value of the for-loop variable, step is the increment and to is the final value. The subtask instance st is iterated inside the loop, in each step calculating a new value of val which is added to the table string result.
 
     public class Table {
       /*@ specification Table {
