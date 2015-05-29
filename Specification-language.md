@@ -255,3 +255,28 @@ Generated code:
        alias (double) tempr = ( t1.t, t2.t, t3.t );
        tempr.length -> tempr {init};
      }@*/
+
+The method init is used to distribute initial temperatures to the variables t by means of  alias tempr.
+Generated code:
+
+      public final int tempr_LENGTH = 3;
+      public void compute( Object... cocovilaArgs ) {
+        double[] alias_tempr  = init(tempr_LENGTH);
+        t1.t = ((java.lang.Double)alias_tempr[0]).doubleValue();
+        t2.t = ((java.lang.Double)alias_tempr[1]).doubleValue();
+        t3.t = ((java.lang.Double)alias_tempr[2]).doubleValue();
+      }
+
+The extensive use of aliases can be made when defining visual classes – if more than one variable needs to be bound via a port.
+
+     Alias ::= (AliasDeclaration ['=' AliasStructure]) | AliasDefinition
+     AliasDeclaration ::= 'alias' ['(' Type')'] Identifier
+     AliasDefinition ::= Identifier '=' '[' VariableList ']'
+
+Another feature of aliases is the possibility to postpone the definition of the structure of an alias. First, an alias is declared and, second, its structure is defined using another statement.
+
+     alias (double) x;
+     ...
+     x = [ a, b, c ];
+
+This is particularly useful in visual specifications with multiports (see ...). The specification of a component may contain only the declaration of an alias, and its structure will be defined during the composition of a visual scheme.
