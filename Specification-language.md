@@ -238,7 +238,7 @@ implies the following equality of variables:
      }
 
 
-Assuming that class `Temp` contains a variable `t`, metaclass `TempAvg` uses the axiom (*) for calculating average temperature, passing alias tempr as a parameter to the method calcAgv once each variable t is computable.
+Assuming that class `Temp` contains a variable `t`, metaclass `TempAvg` uses the axiom (*) for calculating average temperature, passing alias `tempr` as a parameter to the method `calcAgv` once each variable t is computable.
 Generated code:
 
        double[] alias_tempr = new double[3];
@@ -246,3 +246,12 @@ Generated code:
        alias_tempr[1] = t2.t;
        alias_tempr[2] = t3.t;
        avg = calcAvg(alias_tempr);
+
+
+**Example.**  This example presents the usage of an alias as output in an axiom.
+
+     /*@ specification TempDistr {
+       Temp t1, t2, t3;
+       alias (double) tempr = ( t1.t, t2.t, t3.t );
+       tempr.length -> tempr {init};
+     }@*/
