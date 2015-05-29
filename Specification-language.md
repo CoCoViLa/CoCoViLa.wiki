@@ -12,3 +12,9 @@ The metainterface specification is enclosed in Java comment symbols /*@...@*/, t
 
     MetaInterface ::= 'specification' SpecClassName [InheritanceDecl] '{' Specification '}'
 
+A metainterface starts with the specification keyword followed by the  SpecClassName which should conform with the name of a corresponding Java class.
+
+A specification consists of a number of statements, separated by a semicolon.
+
+    Specification ::= Statement ';' [Specification]
+    Statement ::=  VariableDecl | ConstantDecl | Binding | Valuation | Axiom | Alias | Equation
