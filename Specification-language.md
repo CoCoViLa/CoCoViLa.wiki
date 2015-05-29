@@ -186,3 +186,18 @@ The axiom contains an independent subtask with the context Example1 from the pre
         return result;
      }
     }
+
+# Aliases
+
+     Alias ::= (AliasDeclaration ['=' AliasStructure]) | AliasDefinition
+     AliasDeclaration ::= 'alias' ['(' Type')'] Identifier
+     AliasStructure ::= '(' ( VariableList | AliasWildcard )')'
+     AliasWildcard ::= '*.'Identifier
+     AliasDefinition ::= Identifier '=' '[' VariableList ']'
+
+In some cases it is required to create a structure with several variables. Unlike C/C++, Java syntax does not allow creating structure types, and as it is object-oriented language, classes should be used. In the metainterfaces aliases can be used for this purpose. Alias specifies a structured variable (tuple of variables) called alias variable. An alias variable can only be used on the specification level and during code generation aliases are rewritten into corresponding Java syntax as arrays.
+
+If an alias is declared with the concrete type defined in Type, only variables of that type can be bound by this alias, this is especially useful in automatic binding with wildcards, see the next section. Aliases can represent lightweight structures containing only variables of the same type, but also may have complex structure containing other aliases. Additionally, if an alias is used in pre- or postcondition of an axiom or a subtask, it is regarded as 
+1. array of a concrete type if all variables in this alias have the same type, or 
+2. array of type `Object[]`  if variables have different types or Type is not defined. In the specification, a constant `<alias_id>.length` can be used to obtain the number of variables bound by an alias.
+
