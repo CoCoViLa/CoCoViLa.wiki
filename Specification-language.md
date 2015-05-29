@@ -18,3 +18,15 @@ A specification consists of a number of statements, separated by a semicolon.
 
     Specification ::= Statement ';' [Specification]
     Statement ::=  VariableDecl | ConstantDecl | Binding | Valuation | Axiom | Alias | Equation
+
+# Variables
+
+    VariableDecl ::= ['static'] Type IdentList
+    IdentList ::= Identifier [',' IdentList]
+
+    Type ::= JavaType | SpecClassName | 'void' | 'any'
+    JavaType ::= JavaReferenceType | PrimitiveType
+    Identifier ::= Letter(Letter|Number|'_')*
+
+    Variable ::= Identifier | Variable'.'Identifier
+    VariableList ::= Variable [',' VariableList]
