@@ -217,3 +217,22 @@ implies the following equality of variables:
 
     A.x = B.x
     A.y = B.y .
+
+
+**Example.**  This example presents the usage of an alias as input in an axiom.
+
+    class TempAvg {
+     /*@ specification TempAvg {
+       Temp t1, t2, t3;
+       double avg;
+       alias (double) tempr = ( t1.t, t2.t, t3.t );
+       tempr -> avg {calcAvg}; (*)
+     }@*/
+
+   double calcAvg( double[] tt ) {
+   double result = 0.0;
+     for(int i = 0; i < tt.length; i++)
+        result += tt[i];
+     return result / tt.length;
+     }
+    }
