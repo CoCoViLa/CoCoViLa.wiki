@@ -229,10 +229,10 @@ implies the following equality of variables:
        tempr -> avg {calcAvg}; (*)
      }@*/
 
-   double calcAvg( double[] tt ) {
-   double result = 0.0;
-     for(int i = 0; i < tt.length; i++)
-        result += tt[i];
-     return result / tt.length;
+     double calcAvg( double[] tt ) {
+     double result = 0.0;
+       for(int i = 0; i < tt.length; i++)
+           result += tt[i];
+       return result / tt.length;
+      }
      }
-    }
