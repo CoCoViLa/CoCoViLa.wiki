@@ -1,4 +1,4 @@
-## [Metainterface specification](Metainterface-specification)
+## [Metainterface specification](Specification-language#Metainterface-specification)
 All software components developed in CoCoViLa are in essence Java classes, but they have extensions. In CoCoViLa, in order to describe the behavior of a component, one has to annotate component's Java class with a metainterface. Java class supplied with a metainterface is called a metaclass. Metainterface is a textual specification of a model of a component. It contains information about computability of variables occuring in the model. For defining a metainterface of a component, the specification language is used.
 The metainterface specification is enclosed in Java comment symbols /*@...@*/, thus visible to CoCoViLa, but ignored by the Java compiler.
 
