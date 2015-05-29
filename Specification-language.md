@@ -47,7 +47,7 @@ If a variable x has been declared in the specification A and a specification B c
     ConstantDecl ::= 'const' JavaType Identifier '=' Value
 
 In the declaration of a constant Value refers to a constant value in the Java programming language.
-Example.
+**Example.**
 
     const double PI = Math.PI;
 
@@ -92,7 +92,7 @@ The precondition of an axiom may consist of variables and subtasks or it can be 
 
 The precondition and postcondition can include one or more control variables.  When a functional dependency of an axiom is applied, control variables in the output are considered to be derived.
 
-Example. Here we show the metaclass Example where its metainterface states that the area can be computed using radius as the input parameter of the method calcArea, which represents the implementation of the given axiom.
+**Example.** Here we show the metaclass Example where its metainterface states that the area can be computed using radius as the input parameter of the method calcArea, which represents the implementation of the given axiom.
 
     class Example {
        /*@ specification Example {
@@ -107,7 +107,7 @@ Example. Here we show the metaclass Example where its metainterface states that 
 
 From the example above it is important to notice that the interface variables are not variables of a Java class and how metainterfaces interact with Java methods (via axioms). In addition, there is a restriction that the right-hand side of an axiom cannot be empty. If a method’s return type is void, a control variable should be used (see ...). This is necessary because each application of an axiom in the synthesis process should add new computed variables into the algorithm, otherwise such axiom will be never applied.
 
-Example. This example shows how to specify exceptions in the metainterface. Consider the metaclass Matrix:
+**Example.** This example shows how to specify exceptions in the metainterface. Consider the metaclass Matrix:
 
     class Matrix {
       /*@ specification Matrix {
@@ -120,3 +120,16 @@ Example. This example shows how to specify exceptions in the metainterface. Cons
      }
 
 Here the method getElement is used to compute the variable element. The provided method may throw ArrayIndexOutOfBoundsException, and to handle this situation (e.g. surround the call of a method with a corresponding try-catch statement during the code generation), exception class should be specified in the postcondition of an axiom. 
+
+
+# Subtasks
+
+     SubtaskAxiom ::= SubtaskList [',' VariableList] '->' Variable
+     SubtaskList ::= Subtask [',' SubtaskList]
+     Subtask ::= IndependentSubtask | DependentSubtask
+     DependentSubtask ::= '[' VariableList '->' VariableList ']'
+     IndependentSubtask ::= '[' SubtaskContext '|-' VariableList '->' VariableList ']'
+     SubtaskContext ::= SpecClassName
+
+Subtasks are used to construct loops, branching or recursion, whose control parts are given in the realization of a functional dependency. A subtask is specified in the list of inputs of an axiom and denotes a subgoal which needs to be solved before an axiom can be used. 
+In the synthesized program, a subtask is represented by a class, an instance of which is passed as a parameter. All subtasks implement a single Java interface
