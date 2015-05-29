@@ -327,3 +327,41 @@ with implementations required for calculating the voltage, current and impedance
      u = i * r;
 
 can be used. From this equation, equations for calculating i and r will be derived by the equation solver. The solver does not solve systems of equations and polynomials of a degree 2 and higher.
+
+
+# Control variables
+
+    VariableDecl ::= ['static'] Type IdentList
+    Type ::= JavaType | SpecClassName | 'void' | 'any'
+
+Control variables are the interface variables declared with the type void. They do not have a computational meaning, however are necessary to specify the order of execution of methods in the generated program. 
+
+Initially, during the synthesis process, control variables are not derivable, and axioms, where control variables appear as inputs cannot be used. Once an axiom containing a control variable as a part of output is used, such control variable becomes derivable and axioms with this control variable as an input can be used.
+
+**Example.** The purpose of the given example is to show how the control variable allows to control the execution order of methods. In the specification below we have to make sure that the method getStatus gets executed after the method `init`.
+
+     void ready;
+     String path;
+     int status;
+     path -> ready { init };
+     ready -> status { getStatus };
+
+Assume the method init in the first axiom has a return type void. The control variable ready is used as an output of the first axiom (outputs of axioms cannot be empty). Once path gets a value, the first axiom is applied and ready becomes derivable. Only then it is possible to use ready as an input of the second axiom to execute the method `getStatus`. 
+
+Note: the method  `getStatus` does not take any arguments, the control variable ready in the second axiom is only used to specify, when this axiom can be used.
+
+# Polymorphic types
+Variables with type any provide an interesting form of polymorphism to the language - they and their components can be used in specifications of equations and axioms before the concrete type is assigned.
+Example. Assume the specifications of `Resistor` and `Capacitor`, both contain variables `i`,`r` and `u`. Third component is Par which corresponds to the parallel connection of electrical elements. The metainterface of `Par` can be as follows:
+
+     /*@ specification Par {
+        any x1, x2;
+        double i,u,r;
+        u = i*r;
+        i = x1.i + x2.i;
+        1/r = 1/x1.r + 1/x2.r;
+        u = x2.u - x1.u;
+     }@*/
+
+It is easy to see that variables `x1` and `x2` can be bound with components `Resistor` or `Capacitor` in a scheme, and the types of `x1` and `x2` can be `Resistor` or `Capacitor` accordingly. Notice that the concrete type is assigned to a variable with the initial type any as soon as it is bound with another variable with a concrete type.
+
