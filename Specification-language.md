@@ -315,3 +315,15 @@ Wildcards are useful when it is needed to define relations before knowing how ma
     Function-name ::= 'sin' | 'asin' | 'cos' | 'acos' | 'tan' | 'atan' | 'log' | 'exp' | 'abs' | 'toDegrees' | 'toRadians'
 
 Equations are used to get rid of excessive axioms in the metainterface. In CoCoViLa, equations are solved analytically and are restricted in such a way that they cannot include occurrences of the same variable simultaneously on both sides of an equation. 
+
+**Example.**  Instead of writing the following axioms
+
+     i, r -> u {calcVoltage};
+     u, r -> i {calcCurrent};
+     u, i -> r {calcImpedance};
+
+with implementations required for calculating the voltage, current and impedance, a single equation 
+
+     u = i * r;
+
+can be used. From this equation, equations for calculating i and r will be derived by the equation solver. The solver does not solve systems of equations and polynomials of a degree 2 and higher.
