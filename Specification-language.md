@@ -56,3 +56,9 @@ Example.
     Binding ::= Variable '=' Variable
 
 Binding is an equality relation between variables i.e. if one variable from this relation has a value, other variable will have the same value. (For bindings of alias variables see ...)
+
+# Valuations
+
+    Valuation ::= Variable '=' Value
+
+Valuation declares that a value of a variable exists. The type of a value must be the same as the type of a variable.
