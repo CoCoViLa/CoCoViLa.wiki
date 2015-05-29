@@ -203,4 +203,17 @@ If an alias is declared with the concrete type defined in Type, only variables o
 2. array of type `Object[]`  if variables have different types or Type is not defined. In the specification, a constant `<alias_id>.length` can be used to obtain the number of variables bound by an alias.
 
 
+**Example.**
 
+     int x;
+     int y;
+     alias coordinates = (x, y);
+
+If there are two instances A and B of the given metaclass, coordinates can be bound together, so that 
+
+    A.coordinates = B.coordinates 
+
+implies the following equality of variables:
+
+    A.x = B.x
+    A.y = B.y .
