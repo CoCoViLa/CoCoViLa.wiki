@@ -280,3 +280,38 @@ Another feature of aliases is the possibility to postpone the definition of the 
      x = [ a, b, c ];
 
 This is particularly useful in visual specifications with multiports (see ...). The specification of a component may contain only the declaration of an alias, and its structure will be defined during the composition of a visual scheme.
+
+
+# Wildcards
+
+     AliasStructure ::= '(' ( VariableList | AliasWildcard )')'
+     AliasWildcard ::= '*.'Identifier
+
+In an alias with a wildcard a list of variables depends on the particular specification where such statement occurs. This list includes all variables of the components defined in the same specification and names of such variables are equal to the identifier specified in AliasWildcard. The order of components in the list is not predefined, but it remains fixed during the computations.
+
+**Example.**  Assuming that the specifications of Resistor, Capacitor and Par contain declarations of interface variables u, the following specification
+
+     Resistor r1, r2;
+     Capacitor c1;
+     Par p;
+     alias (double) x = ( *.u );
+
+is semantically equivalent to the specification
+
+    Resistor r1, r2;
+    Capacitor c1;
+    Par p;
+    alias (double) x = ( r1.u, r2.u, c1.u, p.u );
+
+Wildcards are useful when it is needed to define relations before knowing how many and which components will be used in the scheme.
+
+# Equations
+
+    Equation ::== Expression '=' Expression
+    Expression ::= [ '-' ] Term [ ( '+' | '-' ) Term ]
+    Term ::= Factor [ ( '*' | '/' ) Factor ]
+    Factor ::= Primary [ '^' Primary ]
+    Primary ::= Number | Variable |'(' Expression')' | Function-name '(' Expression ')'
+    Function-name ::= 'sin' | 'asin' | 'cos' | 'acos' | 'tan' | 'atan' | 'log' | 'exp' | 'abs' | 'toDegrees' | 'toRadians'
+
+Equations are used to get rid of excessive axioms in the metainterface. In CoCoViLa, equations are solved analytically and are restricted in such a way that they cannot include occurrences of the same variable simultaneously on both sides of an equation. 
