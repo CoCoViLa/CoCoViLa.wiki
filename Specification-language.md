@@ -146,9 +146,9 @@ There are two kinds of subtasks – dependent and independent. A subtask is call
 
 **Example.** In the specification below, axiom denotes that b can be computed by the method `calc` on the condition that y can be computed from `x`. The `subtask [ x -> y ]` is a dependent subtask and the computation of `y` from `x` depends on other relations in the given specification.
 
-   /*@ specification Example1 {
-        int a, b, x, y;
-        a = 3;
-        y = x + a;
-        [ x -> y ] -> b { calc };
-   }@*/
+    /*@ specification Example1 {
+       int a, b, x, y;
+       a = 3;
+       y = x + a;
+       [ x -> y ] -> b { calc };
+    }@*/
