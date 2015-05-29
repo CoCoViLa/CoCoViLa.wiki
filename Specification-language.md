@@ -65,8 +65,29 @@ Valuation declares that a value of a variable exists. The type of a value must b
 
 # Goals
 
-   Goal ::= [GoalInputs] '->' GoalOutputs
-   GoalInputs ::= VariableList
-   GoalOutputs ::= VariableList
+    Goal ::= [GoalInputs] '->' GoalOutputs
+    GoalInputs ::= VariableList
+    GoalOutputs ::= VariableList
 
 A goal specifies a computational problem that needs to be solved. Values of inputs are assumed to be given from the outside of a specification. If output variables of a goal are computable from (possibly empty) list of inputs, a goal is solved and the synthesized program is optimized to have only such statements that are required to compute outputs of a goal.
+
+# Axioms
+
+    Axiom ::= (SimpleAxiom | SubtaskAxiom) [',' ExceptionList] '{' Realization '}'
+    SimpleAxiom ::= VariableList '->' Variable
+
+    SubtaskAxiom ::= SubtaskList [',' VariableList] '->' Variable
+    SubtaskList ::= Subtask [',' SubtaskList]
+    Subtask ::= IndependentSubtask | DependentSubtask
+    DependentSubtask ::= '[' VariableList '->' VariableList ']'
+    IndependentSubtask ::= '[' SubtaskContext'|-'VariableList '->' VariableList ']'
+    SubtaskContext ::= SpecClassName
+
+    ExceptionList ::= '(' ExceptionClass ')' [',' ExceptionList]
+    ExceptionClass ::= JavaReferenceType
+
+Axioms specify functional dependencies between variables. On the left hand of the outermost '->' symbol are the inputs of an axiom, while on the right hand side are the outputs. The name of a realization of a functional dependency defined by an axiom (that is, a Java method defined in the same metaclass) is given in the curly brackets. The list of inputs in an axiom is also called a precondition and postcondition denotes the list of outputs.
+
+The precondition of an axiom may consist of variables and subtasks or it can be empty, meaning that the functional dependency can be applied without any condition. The output of an axiom is a variable corresponding to the output of the realization of an axiom. It is possible to specify possible alternative outcomes of a method (exceptions) in the postcondition by writing classes of exceptions in the parentheses. An axiom states that the realization of a functional dependency can be applied, if its precondition is satisfied, i.e. all values of input variables are computable, and, in the case of subtasks, all subtasks are solvable. 
+
+The precondition and postcondition can include one or more control variables.  When a functional dependency of an axiom is applied, control variables in the output are considered to be derived. 
