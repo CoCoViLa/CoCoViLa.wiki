@@ -16,7 +16,7 @@
 
 
 All software components developed in CoCoViLa are in essence Java classes, but they have extensions. In CoCoViLa, in order to describe the behavior of a component, one has to annotate component's Java class with a metainterface. Java class supplied with a metainterface is called a metaclass. Metainterface is a textual specification of a model of a component. It contains information about computability of variables occuring in the model. For defining a metainterface of a component, the specification language is used.
-The metainterface specification is enclosed in Java comment symbols /*@...@*/, thus visible to CoCoViLa, but ignored by the Java compiler.
+The metainterface specification is enclosed in Java comment symbols `/*@...@*/`, thus visible to CoCoViLa, but ignored by the Java compiler.
 
     class Foo {
      /*@ specification Foo {
@@ -29,7 +29,7 @@ The metainterface specification is enclosed in Java comment symbols /*@...@*/, t
 
     MetaInterface ::= 'specification' SpecClassName [InheritanceDecl] '{' Specification '}'
 
-A metainterface starts with the specification keyword followed by the  SpecClassName which should conform with the name of a corresponding Java class.
+A metainterface starts with the specification keyword followed by the  `SpecClassName` which should conform with the name of a corresponding Java class.
 
 A specification consists of a number of statements, separated by a semicolon.
 
@@ -52,18 +52,18 @@ Variables declared in the metainterface are called interface variables and they 
 Type can be:
 * a primitive or a reference type of the Java programming language 
 * a name of other metaclass declared in the same package
-* 'void' for control variables (see ...)
-*  'any' for polymorphic variables (see ...)
+* `void` for control variables  (see [Control variables](Specification-language#control-variables))
+*  `any` for polymorphic variables (see [Polymorphic types](Specification-language#polymorphic-types))
 
-
-If a variable is declared as static, it acts as a global variable for the computational context, and if the value of such variable is changed in a dependent subtask (see ...), the value will remain outside of a subtask as well.
-If a variable x has been declared in the specification A and a specification B contains a metainterface variable a of the type A, then in the specification B it is possible to refer to x of a as a.x .
+If a variable is declared as static, it acts as a global variable for the computational context, and if the value of such variable is changed in a dependent subtask (see [Subtasks](Specification-language#subtasks)), the value will remain outside of a subtask as well.
+If a variable x has been declared in the specification A and a specification B contains a metainterface variable a of the type A, then in the specification B it is possible to refer to `x` of a as `a.x` .
 
 # Constants
 
     ConstantDecl ::= 'const' JavaType Identifier '=' Value
 
 In the declaration of a constant Value refers to a constant value in the Java programming language.
+
 **Example.**
 
     const double PI = Math.PI;
@@ -72,7 +72,7 @@ In the declaration of a constant Value refers to a constant value in the Java pr
 
     Binding ::= Variable '=' Variable
 
-Binding is an equality relation between variables i.e. if one variable from this relation has a value, other variable will have the same value. (For bindings of alias variables see ...)
+Binding is an equality relation between variables i.e. if one variable from this relation has a value, other variable will have the same value. (For bindings of alias variables see [Aliases](Specification-language#aliases))
 
 # Valuations
 
@@ -103,13 +103,13 @@ A goal specifies a computational problem that needs to be solved. Values of inpu
     ExceptionList ::= '(' ExceptionClass ')' [',' ExceptionList]
     ExceptionClass ::= JavaReferenceType
 
-Axioms specify functional dependencies between variables. On the left hand of the outermost '->' symbol are the inputs of an axiom, while on the right hand side are the outputs. The name of a realization of a functional dependency defined by an axiom (that is, a Java method defined in the same metaclass) is given in the curly brackets. The list of inputs in an axiom is also called a precondition and postcondition denotes the list of outputs.
+Axioms specify functional dependencies between variables. On the left hand of the outermost `->` symbol are the inputs of an axiom, while on the right hand side are the outputs. The name of a realization of a functional dependency defined by an axiom (that is, a Java method defined in the same metaclass) is given in the curly brackets. The list of inputs in an axiom is also called a precondition and postcondition denotes the list of outputs.
 
 The precondition of an axiom may consist of variables and subtasks or it can be empty, meaning that the functional dependency can be applied without any condition. The output of an axiom is a variable corresponding to the output of the realization of an axiom. It is possible to specify possible alternative outcomes of a method (exceptions) in the postcondition by writing classes of exceptions in the parentheses. An axiom states that the realization of a functional dependency can be applied, if its precondition is satisfied, i.e. all values of input variables are computable, and, in the case of subtasks, all subtasks are solvable. 
 
 The precondition and postcondition can include one or more control variables.  When a functional dependency of an axiom is applied, control variables in the output are considered to be derived.
 
-**Example.** Here we show the metaclass Example where its metainterface states that the area can be computed using radius as the input parameter of the method calcArea, which represents the implementation of the given axiom.
+**Example.** Here we show the metaclass Example where its metainterface states that the area can be computed using radius as the input parameter of the method `calcArea`, which represents the implementation of the given axiom.
 
     class Example {
        /*@ specification Example {
@@ -122,7 +122,7 @@ The precondition and postcondition can include one or more control variables.  W
        }
     }
 
-From the example above it is important to notice that the interface variables are not variables of a Java class and how metainterfaces interact with Java methods (via axioms). In addition, there is a restriction that the right-hand side of an axiom cannot be empty. If a method’s return type is void, a control variable should be used (see ...). This is necessary because each application of an axiom in the synthesis process should add new computed variables into the algorithm, otherwise such axiom will be never applied.
+From the example above it is important to notice that the interface variables are not variables of a Java class and how metainterfaces interact with Java methods (via axioms). In addition, there is a restriction that the right-hand side of an axiom cannot be empty. If a method’s return type is void, a control variable should be used (see [Control variables](Specification-language#control-variables)). This is necessary because each application of an axiom in the synthesis process should add new computed variables into the algorithm, otherwise such axiom will be never applied.
 
 **Example.** This example shows how to specify exceptions in the metainterface. Consider the metaclass Matrix:
 
@@ -136,7 +136,7 @@ From the example above it is important to notice that the interface variables ar
           return matrix[i][j];
      }
 
-Here the method getElement is used to compute the variable element. The provided method may throw ArrayIndexOutOfBoundsException, and to handle this situation (e.g. surround the call of a method with a corresponding try-catch statement during the code generation), exception class should be specified in the postcondition of an axiom. 
+Here the method `getElement` is used to compute the variable element. The provided method may throw `ArrayIndexOutOfBoundsException`, and to handle this situation (e.g. surround the call of a method with a corresponding try-catch statement during the code generation), exception class should be specified in the postcondition of an axiom. 
 
 
 # Subtasks
@@ -273,7 +273,7 @@ Generated code:
        tempr.length -> tempr {init};
      }@*/
 
-The method init is used to distribute initial temperatures to the variables t by means of  alias tempr.
+The method `init` is used to distribute initial temperatures to the variables `t` by means of  alias `tempr`.
 Generated code:
 
       public final int tempr_LENGTH = 3;
@@ -304,9 +304,9 @@ This is particularly useful in visual specifications with multiports (see ...). 
      AliasStructure ::= '(' ( VariableList | AliasWildcard )')'
      AliasWildcard ::= '*.'Identifier
 
-In an alias with a wildcard a list of variables depends on the particular specification where such statement occurs. This list includes all variables of the components defined in the same specification and names of such variables are equal to the identifier specified in AliasWildcard. The order of components in the list is not predefined, but it remains fixed during the computations.
+In an alias with a wildcard a list of variables depends on the particular specification where such statement occurs. This list includes all variables of the components defined in the same specification and names of such variables are equal to the identifier specified in `AliasWildcard`. The order of components in the list is not predefined, but it remains fixed during the computations.
 
-**Example.**  Assuming that the specifications of Resistor, Capacitor and Par contain declarations of interface variables u, the following specification
+**Example.**  Assuming that the specifications of `Resistor`, `Capacitor` and `Par` contain declarations of interface variables `u`, the following specification
 
      Resistor r1, r2;
      Capacitor c1;
@@ -343,7 +343,7 @@ with implementations required for calculating the voltage, current and impedance
 
      u = i * r;
 
-can be used. From this equation, equations for calculating i and r will be derived by the equation solver. The solver does not solve systems of equations and polynomials of a degree 2 and higher.
+can be used. From this equation, equations for calculating `i` and `r` will be derived by the equation solver. The solver does not solve systems of equations and polynomials of a degree 2 and higher.
 
 
 # Control variables
@@ -351,11 +351,11 @@ can be used. From this equation, equations for calculating i and r will be deriv
     VariableDecl ::= ['static'] Type IdentList
     Type ::= JavaType | SpecClassName | 'void' | 'any'
 
-Control variables are the interface variables declared with the type void. They do not have a computational meaning, however are necessary to specify the order of execution of methods in the generated program. 
+Control variables are the interface variables declared with the type `void`. They do not have a computational meaning, however are necessary to specify the order of execution of methods in the generated program. 
 
 Initially, during the synthesis process, control variables are not derivable, and axioms, where control variables appear as inputs cannot be used. Once an axiom containing a control variable as a part of output is used, such control variable becomes derivable and axioms with this control variable as an input can be used.
 
-**Example.** The purpose of the given example is to show how the control variable allows to control the execution order of methods. In the specification below we have to make sure that the method getStatus gets executed after the method `init`.
+**Example.** The purpose of the given example is to show how the control variable allows to control the execution order of methods. In the specification below we have to make sure that the method `getStatus` gets executed after the method `init`.
 
      void ready;
      String path;
@@ -363,7 +363,7 @@ Initially, during the synthesis process, control variables are not derivable, an
      path -> ready { init };
      ready -> status { getStatus };
 
-Assume the method init in the first axiom has a return type void. The control variable ready is used as an output of the first axiom (outputs of axioms cannot be empty). Once path gets a value, the first axiom is applied and ready becomes derivable. Only then it is possible to use ready as an input of the second axiom to execute the method `getStatus`. 
+Assume the method `init` in the first axiom has a return type void. The control variable ready is used as an output of the first axiom (outputs of axioms cannot be empty). Once path gets a value, the first axiom is applied and ready becomes derivable. Only then it is possible to use ready as an input of the second axiom to execute the method `getStatus`. 
 
 Note: the method  `getStatus` does not take any arguments, the control variable ready in the second axiom is only used to specify, when this axiom can be used.
 
@@ -390,7 +390,7 @@ It is easy to see that variables `x1` and `x2` can be bound with components `Res
 
 The specification language supports the inheritance of metaclasses. There are two levels of inheritance, Java object-oriented inheritance and inheritance of metainterfaces. Metainterface of class B can inherit metainterface of class A if and only if A is a superclass of B in Java, i.e. B is declared as class B extends A. The inheritance of metainterfaces means that specifications of superclasses are unfolded into the specification of a subclass. The situation when a variable with the same name is declared multiple times in superclasses and/or in the subclass, is regarded as an error. 
 
-**Example.**  In this example three metaclasses Point, Shape and Rectangle are used. Shape is an abstract class that contains initial coordinates and a variable S for square. Metaclass Rectangle is a subclass of `Shape`.
+**Example.**  In this example three metaclasses `Point`, `Shape` and `Rectangle` are used. `Shape` is an abstract class that contains initial coordinates and a variable `S` for square. Metaclass `Rectangle` is a subclass of `Shape`.
 
     class Point {
       /*@ specification Point {
