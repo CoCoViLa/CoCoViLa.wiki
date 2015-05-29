@@ -30,3 +30,12 @@ A specification consists of a number of statements, separated by a semicolon.
 
     Variable ::= Identifier | Variable'.'Identifier
     VariableList ::= Variable [',' VariableList]
+
+Variables declared in the metainterface are called interface variables and they are not members of the corresponding Java class. The declaration of interface variables follows the Java syntax, i.e. type comes first followed by a single name or a list of distinct variable names (identifiers).
+Type can be:
+* a primitive or a reference type of the Java programming language 
+* a name of other metaclass declared in the same package
+* 'void' for control variables (see ...)
+*  'any' for polymorphic variables (see ...)
+If a variable is declared as static, it acts as a global variable for the computational context, and if the value of such variable is changed in a dependent subtask (see ...), the value will remain outside of a subtask as well.
+If a variable x has been declared in the specification A and a specification B contains a metainterface variable a of the type A, then in the specification B it is possible to refer to x of a as a.x .
