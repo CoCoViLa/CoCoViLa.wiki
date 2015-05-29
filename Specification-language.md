@@ -62,3 +62,11 @@ Binding is an equality relation between variables i.e. if one variable from this
     Valuation ::= Variable '=' Value
 
 Valuation declares that a value of a variable exists. The type of a value must be the same as the type of a variable.
+
+# Goals
+
+   Goal ::= [GoalInputs] '->' GoalOutputs
+   GoalInputs ::= VariableList
+   GoalOutputs ::= VariableList
+
+A goal specifies a computational problem that needs to be solved. Values of inputs are assumed to be given from the outside of a specification. If output variables of a goal are computable from (possibly empty) list of inputs, a goal is solved and the synthesized program is optimized to have only such statements that are required to compute outputs of a goal.
