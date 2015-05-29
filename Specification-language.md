@@ -365,3 +365,91 @@ Example. Assume the specifications of `Resistor` and `Capacitor`, both contain v
 
 It is easy to see that variables `x1` and `x2` can be bound with components `Resistor` or `Capacitor` in a scheme, and the types of `x1` and `x2` can be `Resistor` or `Capacitor` accordingly. Notice that the concrete type is assigned to a variable with the initial type any as soon as it is bound with another variable with a concrete type.
 
+# Inheritance
+
+     MetaInterface ::= 'specification' SpecClassName [InheritanceDecl] '{' Specification '}'
+     InheritanceDecl ::= 'super' SuperClassList
+     SuperClassList ::= SpecClassName [',' SuperClassList]
+
+The specification language supports the inheritance of metaclasses. There are two levels of inheritance, Java object-oriented inheritance and inheritance of metainterfaces. Metainterface of class B can inherit metainterface of class A if and only if A is a superclass of B in Java, i.e. B is declared as class B extends A. The inheritance of metainterfaces means that specifications of superclasses are unfolded into the specification of a subclass. The situation when a variable with the same name is declared multiple times in superclasses and/or in the subclass, is regarded as an error. 
+
+**Example.**  In this example three metaclasses Point, Shape and Rectangle are used. Shape is an abstract class that contains initial coordinates and a variable S for square. Metaclass Rectangle is a subclass of `Shape`.
+
+    class Point {
+      /*@ specification Point {
+        int x,y;
+      }@*/
+    }
+
+      class Shape {
+        /*@ specification Shape {
+        Point p; //initial coordinates
+        double S; //square
+        }@*/
+      }
+
+      class Rectangle extends Shape {
+        /*@ specification Rectangle super Shape {
+          double a,b;
+          Point x2, y2;
+          S = a * b;
+          x2 = x + a;
+          y2 = y + b;
+       }@*/
+    }
+
+# Full syntax of the specification language
+
+     MetaInterface ::= 'specification' SpecClassName [InheritanceDecl] '{' Specification '}'
+
+     InheritanceDecl ::= 'super' SuperClassList
+     SuperClassList ::= SpecClassName [',' SuperClassList]
+
+     Specification ::= Statement ';' [Specification]
+     Statement ::=  VariableDecl | ConstantDecl | Binding | Valuation | Axiom | Alias | Equation
+
+     VariableDecl ::= ['static'] Type IdentList
+     IdentList ::= Identifier [',' IdentList]
+
+     ConstantDecl ::= 'const' JavaType Identifier '=' Value
+
+     Binding ::= Variable '=' Variable
+
+     Variable ::= Identifier | Variable'.'Identifier
+
+     Valuation ::= Variable '=' Value
+
+     Axiom ::= (SimpleAxiom | SubtaskAxiom) [',' ExceptionList] '{' Realization '}'
+
+     SimpleAxiom ::= VariableList '->' Variable
+     VariableList ::= Variable [',' VariableList]
+     SubtaskAxiom ::= SubtaskList [',' VariableList] '->' Variable
+     SubtaskList ::= Subtask [',' SubtaskList]
+     Subtask ::= IndependentSubtask | DependentSubtask
+     DependentSubtask ::= '[' VariableList '->' VariableList ']'
+     IndependentSubtask ::= '[' SubtaskContext '|-' VariableList '->' VariableList ']'
+     SubtaskContext ::= SpecClassName
+
+     ExceptionList ::= '(' ExceptionClass ')' [',' ExceptionList]
+     ExceptionClass ::= JavaReferenceType
+
+     Goal ::= [GoalInputs] '->' GoalOutputs
+     GoalInputs ::= VariableList
+     GoalOutputs ::= VariableList
+
+     Equation ::== Expression '=' Expression
+     Expression ::= [ '-' ] Term [ ( '+' | '-' ) Term ]
+     Term ::= Factor [ ( '*' | '/' ) Factor ]
+     Factor ::= Primary [ '^' Primary ]
+     Primary ::= Number | Variable |'(' Expression')' | Function-name '(' Expression ')'
+     Function-name ::= 'sin' | 'asin' | 'cos' | 'acos' | 'tan' | 'atan' | 'log' | 'exp' | 'abs' | 'toDegrees' | 'toRadians'
+
+     Alias ::= (AliasDeclaration ['=' AliasStructure]) | AliasDefinition
+     AliasDeclaration ::= 'alias' ['(' Type')'] Identifier
+     AliasStructure ::= '(' ( VariableList | AliasWildcard )')'
+     AliasWildcard ::= '*.'Identifier
+     AliasDefinition ::= Identifier '=' '[' VariableList ']'
+
+     Type ::= JavaType | SpecClassName | 'void' | 'any'
+     JavaType ::= JavaReferenceType | PrimitiveType
+     Identifier ::= Letter(Letter|Number|'_')*
