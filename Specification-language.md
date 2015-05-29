@@ -50,3 +50,9 @@ In the declaration of a constant Value refers to a constant value in the Java pr
 Example.
 
     const double PI = Math.PI;
+
+# Bindings
+
+    Binding ::= Variable '=' Variable
+
+Binding is an equality relation between variables i.e. if one variable from this relation has a value, other variable will have the same value. (For bindings of alias variables see ...)
