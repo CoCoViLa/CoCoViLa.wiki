@@ -133,3 +133,13 @@ Here the method getElement is used to compute the variable element. The provided
 
 Subtasks are used to construct loops, branching or recursion, whose control parts are given in the realization of a functional dependency. A subtask is specified in the list of inputs of an axiom and denotes a subgoal which needs to be solved before an axiom can be used. 
 In the synthesized program, a subtask is represented by a class, an instance of which is passed as a parameter. All subtasks implement a single Java interface
+
+    public interface Subtask {
+        Object[] run(Object[] in);
+    }
+
+where the body of method run is automatically generated (synthesized) by CoCoViLa. Inputs of a subtask are passed to the run method as array of objects. Method run returns an object array which is mapped to the list of outputs of a subgoal. The advantage of this approach is that it enables to pass any value without any constraint to its type. Object type casting is done automatically in the synthesized subtask class.
+There are two kinds of subtasks – dependent and independent. A subtask is called dependent, if the computations inside a subtask can depend on the context where a subtask is specified.
+
+    Subtask ::= IndependentSubtask | DependentSubtask
+    DependentSubtask ::= '[' VariableList '->' VariableList ']'
