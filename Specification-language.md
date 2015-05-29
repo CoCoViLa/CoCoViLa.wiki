@@ -152,3 +152,8 @@ There are two kinds of subtasks – dependent and independent. A subtask is call
        y = x + a;
        [ x -> y ] -> b { calc };
     }@*/
+
+
+     IndependentSubtask ::= '[' SubtaskContext'|-'VariableList '->' VariableList ']'
+
+Independent subtask, on the other hand, does not depend on relations in the specification where it is declared. `SubtaskContext` specifies the context of an independent subtask (i.e. some different metainterface) on which it should be solved. Input and output variables in the declaration of a subtask are variables declared in `SubtaskContext` metainterface.
