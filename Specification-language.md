@@ -94,16 +94,16 @@ The precondition and postcondition can include one or more control variables.  W
 
 Example. Here we show the metaclass Example where its metainterface states that the area can be computed using radius as the input parameter of the method calcArea, which represents the implementation of the given axiom.
 
-class Example {
- /*@ specification Example {
-     double radius, area;
-     radius -> area {calcArea};
- }@*/
+    class Example {
+       /*@ specification Example {
+           double radius, area;
+           radius -> area {calcArea};
+       }@*/
 
- double calcArea(double r) {
-  return Math.PI*Math.pow(r, 2);
- }
-}
+       double calcArea(double r) {
+              return Math.PI*Math.pow(r, 2);
+       }
+    }
 
 From the example above it is important to notice that the interface variables are not variables of a Java class and how metainterfaces interact with Java methods (via axioms). In addition, there is a restriction that the right-hand side of an axiom cannot be empty. If a method’s return type is void, a control variable should be used (see ...). This is necessary because each application of an axiom in the synthesis process should add new computed variables into the algorithm, otherwise such axiom will be never applied.
 
@@ -115,8 +115,8 @@ Example. This example shows how to specify exceptions in the metainterface. Cons
          int[][] m; //matrix as array
          row, col, m -> element, (ArrayIndexOutOfBoundsException) {getElement};
      }@*/
-   int getElement( int i, int j, int[][] matrix ) throws ArrayIndexOutOfBoundsException {
-     return matrix[i][j];
-   }
+      int getElement( int i, int j, int[][] matrix ) throws ArrayIndexOutOfBoundsException {
+          return matrix[i][j];
+     }
 
 Here the method getElement is used to compute the variable element. The provided method may throw ArrayIndexOutOfBoundsException, and to handle this situation (e.g. surround the call of a method with a corresponding try-catch statement during the code generation), exception class should be specified in the postcondition of an axiom. 
