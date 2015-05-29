@@ -236,3 +236,13 @@ implies the following equality of variables:
        return result / tt.length;
       }
      }
+
+
+Assuming that class `Temp` contains a variable `t`, metaclass `TempAvg` uses the axiom (*) for calculating average temperature, passing alias tempr as a parameter to the method calcAgv once each variable t is computable.
+Generated code:
+
+       double[] alias_tempr = new double[3];
+       alias_tempr[0] = t1.t;
+       alias_tempr[1] = t2.t;
+       alias_tempr[2] = t3.t;
+       avg = calcAvg(alias_tempr);
