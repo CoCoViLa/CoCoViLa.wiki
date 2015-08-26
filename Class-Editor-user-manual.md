@@ -34,10 +34,10 @@ Each class has class properties.
 
 ## Class Properties
 To open Class properties dialog:
-a) double click bounding box;
-b) select Class Properties option from bounding box right-mouse-click Menu;
-c) select bounding box and click Properties button on top Toolbar;
-d) select from top Menu Edit-> Class Properties option
+* double click bounding box;
+* select Class Properties option from bounding box right-mouse-click Menu;
+* select bounding box and click Properties button on top Toolbar;
+* select from top Menu Edit-> Class Properties option
 
 ![ClassEditorManual06](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual06.jpg)
 
@@ -51,29 +51,28 @@ list. Icon preview is available.
 
 ![ClassEditorManual08](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual08.jpg)
 
+Class Fields **Simple mode**:
+* Field name;
+* Field type;
+* Field value;
 
-
-
-Class Fields Simple mode:
-Field name;
-Field type;
-Field value;
 Please note that there’s no inbuilt validation for type-value correspondence. It is up to user to control, that types and values are correct.
 
-Class Fields Advanced mode:
-Field name;
-Field type;
-Field value;
-Nature (Normal, Input, Goal);
-Description;
-Hidden;
-Known (known graphics);
-Default (default graphics);
+Class Fields **Advanced mode**:
+* Field name;
+* Field type;
+* Field value;
+* Nature (Normal, Input, Goal);
+* Description;
+* Hidden;
+* Known (known graphics);
+* Default (default graphics);
 
 ![ClassEditorManual09](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual09.jpg)
 
 
-Field graphics (known or default) 
+## Field graphics (known or default) 
+
 When checkbox is selected package and template selection dialogs pop up.
 In case of success field graphics added to drawing area. x, y coordinates can be adjusted.
 To apply other changes user should edit graphics template.
@@ -86,57 +85,57 @@ Class field name and type are saved to java file as specification variables, lik
 
 ![ClassEditorManual11](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual11.gif)
 
-Bounding Box
+## Bounding Box
 Only one bounding box is allowed per drawing area and bounding box is connected to class.
-
-
-
-Bounding box menu options :
-Delete – only deletes BB graphic shape, no changes are made to Class;
-Class Properties and View Code - have same functionality as top menu options;
-Order - is disabled since bounding box is always on top.
 
 ![ClassEditorManual12](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual12.jpg)
 
-Templates
+Bounding box menu options :
+* Delete – only deletes BB graphic shape, no changes are made to Class;
+* Class Properties and View Code - have same functionality as top menu options;
+* Order - is disabled since bounding box is always on top.
 
+## Templates
 New component type - template. Templates are grouped shapes that can be reused as port graphic, part of class graphics etc.
 
 ![ClassEditorManual13](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual13.jpg)
 
-
-
-Port graphics
-Default port graphics
+## Port graphics
+### Default port graphics
 
 ![ClassEditorManual14](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual14.gif)
 
 These graphics are stored in application and not saved to xml.
+```xml
 <port multi="false" name="a2" portConnection=""
                 strict="false" type="float" x="93" y="27"/>
-
+```
 
 Port name and type are saved to java file as specification variables.
 
-![ClassEditorManual15](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual15.gif)
-Custom port graphics
+![ClassEditorManual11](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual11.gif)
 
-![ClassEditorManual16](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual16.gif)
+### Custom port graphics
+
+![ClassEditorManual15](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual15.gif)
 
 Right mouse click menu has options to set custom graphics both for open and closed port, as well as restore default graphics.
 Select package:
 
-![ClassEditorManual17](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual17.gif)
+![ClassEditorManual16](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual16.gif)
 
 Preview Dialog with list of templates only
 Select one:
-![ClassEditorManual18](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual18.gif)
+
+![ClassEditorManual17](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual17.gif)
 
 Custom port graphics are centered to original port. Port size is set to template’s bounding box size. Ports can’t be resized by user.
 
-![ClassEditorManual19](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual19.gif)
+![ClassEditorManual18](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual18.gif)
 
 XML code example for custom port graphics:
+
+```xml
 <port multi="false" name="a1" portConnection=""
                 strict="false" type="int" x="33" y="27">
                 <open>
@@ -153,13 +152,13 @@ XML code example for custom port graphics:
                     </graphics>
                 </open>
 </port>
-  
-
- Port Properties         
+```
+ 
+## Port Properties         
 To open Port properties dialog:
-a) double click selected port;
-b) select Properties option from right-mouse-click Menu;
-c) select port and click Properties button on top Toolbar.
+* double click selected port;
+* select Properties option from right-mouse-click Menu;
+* select port and click Properties button on top Toolbar.
 
 ![ClassEditorManual19](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual19.gif)
 
