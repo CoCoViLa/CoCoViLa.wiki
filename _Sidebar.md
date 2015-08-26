@@ -2,5 +2,6 @@
 * [Installing CoCoViLa](Installing-CoCoViLa)
 * [Terminology of CoCoViLa](Terminology-of-CoCoViLa)
 * [Class editor](Class-Editor)
+  * [Class Editor user manual](Class-Editor-user-manual)
 * [Scheme editor](Scheme-Editor)
 * [Specification language](Specification-language)
