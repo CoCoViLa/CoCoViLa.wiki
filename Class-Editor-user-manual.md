@@ -1,16 +1,17 @@
 # Create Package or import existing class from package
+
 ![ClassEditorManual01](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual01.jpg)
 
 When application is started for the first time user must import class or create a package. Later on application saves last state and previous selection will be loaded. 
 
-User can load class or template through “Import” option.
-Preview is available. 
+User can load class or template through “Import” option. Preview is available. 
+
 ![ClassEditorManual02](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual02.jpg)
 
 Following import options are available:
-a) clear - drawing Area cleared, imported class is positioned top-left corner, ClassProperties set  to newly imported class' properties;
-b) don’t clear - shapes from new import added to already existing. If there were no ClassProperties (e.g new class), after import ClassProperties still will be empty;
-c) cancel – import is aborted.
+* clear - drawing Area cleared, imported class is positioned top-left corner, ClassProperties set  to newly imported class' properties;
+* don’t clear - shapes from new import added to already existing. If there were no ClassProperties (e.g new class), after import ClassProperties still will be empty;
+* cancel – import is aborted.
 
 ![ClassEditorManual03](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual03.png)
 
@@ -18,18 +19,20 @@ Application supports multiple tabs. Each tab is independent and can use differen
 
 ![ClassEditorManual04](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual04.jpg)
 
-Views
+# Views
+
 User can choose different view modes, toggle grid, ports’ and fields’ graphics and choose between open or closed port graphics.
 
 ![ClassEditorManual05](http://cocovila.github.io/img/wikipics/ClassEditorManual/ClassEditorManual05.jpg)
 
-Package 
+# Package 
 A CoCoViLa package consists of a package description in XML format (e.g., mypackage.xml), bitmaps for all visual classes of the package (to be shown on the tool bar in the Scheme Editor), and Java classes associated with the visual classes. Class Editor has tools to create (top menu File->Create Package) and edit (top menu File->Edit Package) packages.
-Class Object
+
+## Class Object
 Class is a group of shapes, ports etc.
 Each class has class properties.
 
-Class Properties
+## Class Properties
 To open Class properties dialog:
 a) double click bounding box;
 b) select Class Properties option from bounding box right-mouse-click Menu;
