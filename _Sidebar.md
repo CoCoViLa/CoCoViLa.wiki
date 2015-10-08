@@ -5,4 +5,6 @@
   * [Class Editor user manual](Class-Editor-user-manual)
 * [Scheme editor](Scheme-Editor)
   * [Interactivity Extensions](Interactivity-Extensions)
+  * [Visual Class Custom Painter](Visual-Class-Custom-Painter)
 * [Specification language](Specification-language)
+  * [Dynamic invocation of planner](Dynamic-invocation-of-planner)
