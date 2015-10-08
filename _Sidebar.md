@@ -4,4 +4,5 @@
 * [Class editor](Class-Editor)
   * [Class Editor user manual](Class-Editor-user-manual)
 * [Scheme editor](Scheme-Editor)
+  * [Interactivity Extensions](Interactivity-Extensions)
 * [Specification language](Specification-language)
