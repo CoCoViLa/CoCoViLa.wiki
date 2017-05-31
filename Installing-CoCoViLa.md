@@ -30,6 +30,13 @@ Download release https://github.com/CoCoViLa/CoCoViLa/releases
   - `cocovila-release.number.jar` - for [Scheme editor](Scheme-Editor)
   - `cocovila-ce-release.number.jar` - for  [Class Editor](Class-Editor)
 
+#### Executing from command line
+For executing CoCoViLa from the command line you need java 1.8 or later being installed.
+Enter the folder where the Scheme and Class Editors jar files are located,
+ - Execute from the command line:
+    `java -jar <jar-file-name>`
+    (<java-jar-file> = cocovila-release.number.jar in case of Scheme Editor and cocovila-ce-release.number.jar in case of Class Editor)
+
 #### Cloning the repository
 Clone the repository https://github.com/CoCoViLa/CoCoViLa.git
 ##### Building:
